@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+
+<html lang="pt">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contador de palavras e caracteres</title>
+
+    <link rel="manifest" href="/manifest.json">
+    <link rel="apple-touch-icon" href="/icon192x192.png">
+
+    <style>
+      * {
+        padding: 0;
+        margin: 0;
+      }
+
+      #titulo, #texto, #botao {
+        margin: 0 auto;
+        display: block;
+        padding: 10px;
+        margin-bottom: 15px;
+      }
+
+      #titulo {
+        text-align: center;
+      }
+
+      #texto {
+        resize: none;
+      }
+
+      #botao {
+        cursor: pointer;
+      }
+
+      @media (min-width: 1px) and (max-width: 800px) {
+        #texto {
+          width: 60%;
+          height: 200px;
+        }
+      }
+
+      @media (min-width: 801px) and (max-width: 3000px) {
+        #texto {
+          width: 480px;
+          height: 200px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <h3 id="titulo">Contador de palavras e caracteres</h3>
+    <textarea id="texto" placeholder="Digite seu texto aqui..."></textarea>
+    <button id="botao" onclick="contar()">Contar</button>
+  </body>
+  
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('/service-worker.js')
+          .then((registration) => {
+            console.log('[ServiceWorker] Registrado com sucesso:', registration.scope);
+          })
+          .catch((error) => {
+            console.error('[ServiceWorker] Falha no registro:', error);
+          });
+      });
+    };
+  
+    function contar() {
+      let texto = document.getElementById("texto").value;
+      let textoSemEspaco = texto.trim().replace(/\s+/g, "");
+      let quantidadePalavras = (
+        texto.trim() === ""
+        ? 0
+        : texto.trim().split(/\s+/).length
+      );
+  
+      alert (
+        "Quantidade de caracteres com espaços em branco: " + texto.length + "\n\n" +
+        "Quantidade de caracteres sem espaços em branco: " + textoSemEspaco.length + "\n\n" +
+        "Quantidade de palavras: " + quantidadePalavras.toString()
+      );
+    };
+  </script>
+</html>
